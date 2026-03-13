@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --chat-bg: #212121;
+  --sidebar-bg: #171717;
+  --message-ai: #2f2f2f;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.5);
+  --border-main: rgba(255, 255, 255, 0.1);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(255, 255, 255, 0.1);
+}
+
+.light {
+  --chat-bg: #ffffff;
+  --sidebar-bg: #f9f9f9;
+  --message-ai: #f0f0f0;
+  --text-main: #000000;
+  --text-muted: rgba(0, 0, 0, 0.5);
+  --border-main: rgba(0, 0, 0, 0.1);
+  --surface-hover: rgba(0, 0, 0, 0.05);
+  --surface-active: rgba(0, 0, 0, 0.1);
+}
+
+@theme {
+  --color-chat-bg: var(--chat-bg);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-message-ai: var(--message-ai);
+  --color-accent: #10a37f;
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-main: var(--border-main);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+}
+
+@layer base {
+  body {
+    @apply bg-chat-bg text-text-main antialiased transition-colors duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-main);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.markdown-body {
+  @apply text-sm leading-relaxed;
+}
+
+.markdown-body p {
+  @apply mb-4 last:mb-0;
+}
+
+.markdown-body pre {
+  @apply bg-black/30 p-4 rounded-lg my-4 overflow-x-auto;
+}
+
+.markdown-body code {
+  @apply font-mono text-xs bg-black/20 px-1 rounded;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply mb-4 ml-6;
+}
+
+.markdown-body li {
+  @apply mb-1;
+}

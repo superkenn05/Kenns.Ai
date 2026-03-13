@@ -1,0 +1,5 @@
+{
+  "name": "Kenns.Ai",
+  "description": "A modern, responsive AI Chat Web Application inspired by ChatGPT, built with React, MUI, and Tailwind CSS.",
+  "requestFramePermissions": []
+}
